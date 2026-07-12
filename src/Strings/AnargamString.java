@@ -1,0 +1,56 @@
+package Strings;
+
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
+
+public class AnargamString {
+
+	public static void main(String args[]) {
+
+		String s1 = "cat";
+        String s2 = "act";
+        System.out.println("String are anargam Using Sorting:"+isAnargamUsingSorting(s1,s2));
+        System.out.println("String are anargam Using Sorting:"+isAnargamUsingHashMap(s1,s2));
+	}
+
+	
+
+	// Java Code to check if two Strings are anagrams of 
+	// each other using sorting
+	private static boolean isAnargamUsingSorting(String s1, String s2) {
+
+		
+		char[] s1Array= s1.toCharArray();
+		char[] s2Array = s2.toCharArray();
+		
+		Arrays.sort(s1Array);
+		Arrays.sort(s2Array);
+		
+		return  Arrays.equals(s1Array,s2Array);
+	}
+	
+	// Java Code to check if two Strings are anagram of 
+	// each other using Hash map
+	
+	private static boolean isAnargamUsingHashMap(String s1, String s2) {
+		Map<Character,Integer> map = new HashMap<>();
+		
+		for(char ch :s1.toCharArray()) {
+			map.put(ch, map.getOrDefault(ch,0)+1);
+		}
+		
+		for(char ch:s2.toCharArray()) {
+			map.put(ch,map.getOrDefault(ch, 0) - 1);
+		}
+		
+		for(var pair : map.entrySet()) {
+			if(pair.getValue()!=0) {
+				return false;
+			}
+		}
+			return true;
+	}
+	
+	
+}
