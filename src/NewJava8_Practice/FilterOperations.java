@@ -70,7 +70,11 @@ public class FilterOperations {
                 collect(Collectors.groupingBy(Function.identity(),Collectors.counting()));
         System.out.println("Words Counting"+countWords);
 
-
+        System.out.println();
+        System.out.println();
+        //6. How do you find the last element from a list?
+          Integer no= list.stream().sorted(Comparator.reverseOrder()).findFirst().orElse(null);
+        System.out.println("Last Element is "+no);
 
 
 
