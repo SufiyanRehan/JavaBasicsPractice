@@ -51,7 +51,7 @@ public class SortOperations {
 		Map<Character,Long> charCount= input.chars()
 				.mapToObj(ch->(char)ch)
 				.collect(Collectors.groupingBy(Function.identity(),Collectors.counting()));
-			
+
 			
 		}
 }

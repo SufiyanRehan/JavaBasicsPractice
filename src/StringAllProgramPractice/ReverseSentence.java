@@ -8,7 +8,7 @@ public class ReverseSentence {
 		
 		String sentence = "Java is Awesome";
 		System.out.println("Before  " +  sentence);
-		String reversed =  Arrays.stream(sentence.split("\\s+")).reduce((a,b)->b+ "" +a).orElse(null);
+		String reversed =  Arrays.stream(sentence.split("\\s+")).reduce((a,b)->b+ " " +a).orElse(null);
 		String reve= Arrays.stream(sentence.split(" ")).reduce((a,b)->b+ " "+a).orElse(null);
 		System.out.println("After reduce  " + reve);
 		

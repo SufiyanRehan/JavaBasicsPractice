@@ -18,18 +18,37 @@ public class TwoSum {
              }
          }
         }    
-        return new int[]{};
+        return new int[]{};	
 
 
          }
 
 	public static void main(String args[]) {
 		int[] nums = {8,7,2,5,3,1};
-		int target = 55;
+		int target = 9;
 		int  [] result =  twoSum(nums,target);
 		System.out.print(Arrays.toString(result));
 		 // findPair(nums,target);
+		usingTowPointers(nums,target);
 		
+	}
+
+	private static void usingTowPointers(int[] nums, int target) {
+
+		int left=0;
+		int right= nums.length-1;
+		while(left<right){
+			int sum = nums[left]+nums[right];
+			if(sum==target){
+				System.out.println("Pair founding using Two Pointers");
+				break;
+			}else if(sum<target) {
+				left++;
+
+			}else{
+				right--;
+			}
+		}
 	}
 
 	private static void findPair(int[] nums, int target) {

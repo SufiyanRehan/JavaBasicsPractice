@@ -23,7 +23,7 @@ public class AnargamString {
 	// each other using sorting
 	private static boolean isAnargamUsingSorting(String s1, String s2) {
 
-		
+	//	if(s1.length()!=s2.length()){return false;}
 		char[] s1Array= s1.toCharArray();
 		char[] s2Array = s2.toCharArray();
 		
@@ -33,6 +33,13 @@ public class AnargamString {
 		return  Arrays.equals(s1Array,s2Array);
 	}
 
+	public  static boolean isAnargram(String s1, String s2) {
+		char[] c1 = s1.toCharArray();
+		char[] c2 = s2.toCharArray();
+		Arrays.sort(c1);
+		Arrays.sort(c2);
+		return Arrays.equals(c1, c2);
+	}
 
 	public static boolean isAnar(String s11,String s22){
 		char[] cb = s11.toCharArray();

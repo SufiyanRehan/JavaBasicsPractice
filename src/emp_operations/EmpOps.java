@@ -6,6 +6,8 @@ import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+import static java.util.stream.Collectors.toList;
+
 public class EmpOps {
 
 	public static void main(String[] args) {
@@ -21,6 +23,7 @@ public class EmpOps {
 		employeeList.add(new Employee(177, "Manu Sharma", 35, "Male", "Account And Finance", 2010, 27000.0));
 		employeeList.add(new Employee(188, "Wang Liu", 31, "Male", "Product Development", 2015, 34500.0));
 		employeeList.add(new Employee(199, "Amelia Zoe", 24, "Female", "IT", 2016, 11500.0));
+		employeeList.add(new Employee(111, "Jiya", 32, "Female", "HR", 2011, 35000.0));
 
 		//How many male and female in the organizstion
 		
@@ -79,7 +82,7 @@ public class EmpOps {
 
 				//Print Names of All Employee
 
-			List<String> empNames = employeeList.stream().map(Employee::getName).collect(Collectors.toList());
+			List<String> empNames = employeeList.stream().map(Employee::getName).collect(toList());
 			System.out.println("names of emps"+empNames);
 
 
@@ -90,23 +93,23 @@ public class EmpOps {
 
 		//Filter Employees by  IT Department
 
-		List<Employee>edpat= employeeList.stream().filter(e->"IT".equals(e.getDepartment())).collect(Collectors.toList());
+		List<Employee>edpat= employeeList.stream().filter(e->"IT".equals(e.getDepartment())).collect(toList());
 		System.out.println(edpat);
 
 		//Problem 6: Filter Employees with Salary > 50000
-		List<Employee> salry=employeeList.stream().filter(s->s.getSalary()>50000).collect(Collectors.toList());
+		List<Employee> salry=employeeList.stream().filter(s->s.getSalary()>50000).collect(toList());
 		System.out.println("Salary Greater than 50000"+salry);
 
 		//Problem 7: Filter Employees with Age > 30
-		List<Employee> age30= employeeList.stream().filter(a->a.getAge()>30).collect(Collectors.toList());
-		System.out.println("Age greater than 30"+age30);
+		List<Employee> age30= employeeList.stream().filter(a->a.getAge()>30).collect(toList());
 
+		System.out.println("Age greater than 30"+age30);
 		//Problem 12: Extract Employee Names
-		List<String> empnames=employeeList.stream().map(Employee::getName).collect(Collectors.toList());
+		List<String> empnames=employeeList.stream().map(Employee::getName).collect(toList());
 		System.out.println("Employee Names"+empnames);
 
 		//Problem 13: Increase Salary by 10%
-		List<Double> incSal =employeeList.stream().map(e->e.getSalary()*1.10).collect(Collectors.toList());
+		List<Double> incSal =employeeList.stream().map(e->e.getSalary()*1.10).collect(toList());
 		System.out.println("Incresed Sala by 10%"+incSal);
 		System.out.println();
 		System.out.println();
@@ -136,10 +139,40 @@ public class EmpOps {
 		//System.out.println(result);
 
 		///✅ 2. Filter Employees with salary > 50000 using Streams
-		List<Employee> salemp= employeeList.stream().filter(s->s.getSalary()>25000).collect(Collectors.toList());
+		List<Employee> salemp= employeeList.stream().filter(s->s.getSalary()>25000).collect(toList());
 		System.out.println("Salary > 5000"+salemp);
 
-	}
+
+		System.out.println();
+		Map<String,Map<String,Long>> countmaleFemalEachDept =
+								employeeList.stream().collect(Collectors.groupingBy(Employee::getDepartment,
+										Collectors.groupingBy(Employee::getGender,Collectors.counting())));
+		System.out.println("MaleFemale Count in Each Department is :: " +countmaleFemalEachDept);
+
+
+		System.out.println();
+		System.out.println();
+		Map<String, List<Employee>> result1 =
+				employeeList.stream()
+						.collect(Collectors.groupingBy(Employee::getDepartment));
+
+		System.out.println("Orignal Depat "+result1);
+
+        System.out.println();
+        Map<String, Map<String, Long>> result =
+                employeeList.stream()
+                        .collect(Collectors.groupingBy(
+                                Employee::getDepartment,
+                                Collectors.groupingBy(
+                                        Employee::getGender,
+                                        Collectors.counting()
+                                )));
+
+        System.out.println("Count Employees by Department and Gender"+result);
+
+		Map<String,Long> countEmp1= employeeList.stream().collect(Collectors.groupingBy(Employee::getDepartment,Collectors.counting()));
+		System.out.println(" sadfads"+countEmp1);
+    }
 
 
 }

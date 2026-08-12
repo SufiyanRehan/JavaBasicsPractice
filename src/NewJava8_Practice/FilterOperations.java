@@ -79,6 +79,23 @@ public class FilterOperations {
 
 
 
+        //Problem 18: Split Sentences into Words
+        List<String> sentences = Arrays.asList(
+                "Java Spring Boot",
+                "Microservices Kafka"
+        );
+        List<String> onelist= sentences.stream()
+                .flatMap(s->Arrays.stream(s.split("")))
+                .collect(Collectors.toList());
+
+        //
+        List<Integer> list12 = Arrays.asList(1,2,3,2,4,5,1);
+        Set<Integer> duplicateset= list12.stream().collect(Collectors.toSet());
+        System.out.println("Remove Duplicate Elements "+duplicateset);
+
+        //Q15. Sum of Numbers
+        int sum = list12.stream().reduce(0,Integer::sum);
+        System.out.println("Sum of Number Using Reduce " + sum);
     }
 
 }
